@@ -334,7 +334,6 @@ body::before{
       </div>
     </div>
     <p class="hint" id="hint">Toca el sobre para abrirlo</p>
-    <p class="demo">Muestra · faltan el nombre, la fecha y el lugar</p>
   </section>
 
   <!-- ===== 2. ÁLBUM ===== -->
@@ -445,13 +444,13 @@ body::before{
      LO ÚNICO QUE HAY QUE CAMBIAR ESTÁ AQUÍ
      ========================================================= */
   const CONFIG = {
-    nombre: "Nombre",
-    fecha: "2026-12-15T19:00:00-04:00",   // fecha y hora de la fiesta
+    nombre: "Chela",
+    fecha: "2027-02-20T12:30:00+00:00",   // 20 de febrero 2027, 12:30 h (hora de Canarias)
     duracionHoras: 5,
-    lugar: "Salón de fiestas",
-    direccion: "Dirección del lugar",
-    maps: "https://maps.google.com/?q=Sal%C3%B3n+de+fiestas",
-    whatsapp: "",                          // ejemplo: "584141234567" (sin + ni 0)
+    lugar: "Sociedad del Estrella",
+    direccion: "Calle Néstor de la Torre, 11, 35110 Sardina, Santa Lucía de Tirajana, Las Palmas, España",
+    maps: "https://maps.google.com/?q=Sociedad%20del%20Estrella%2C%20Calle%20N%C3%A9stor%20de%20la%20Torre%2011%2C%2035110%20Sardina%2C%20Santa%20Luc%C3%ADa%20de%20Tirajana%2C%20Las%20Palmas%2C%20Espa%C3%B1a",
+    whatsapp: "",                          // ejemplo: "34XXXXXXXXX" (sin + ni 0)
     fotos: [
       { img: "foto-1", frase: "Con su corona, ya se sabía la reina.", pos: "50% 45%", filtro: "brightness(1.2) contrast(1.06) saturate(0.85)" },
       { img: "foto-2", frase: "La misma mirada de siempre.", pos: "50% 42%" },
@@ -466,7 +465,7 @@ body::before{
 
   const $ = (s) => document.querySelector(s);
   const $$ = (s) => Array.from(document.querySelectorAll(s));
-  const TZ = "America/Caracas";
+  const TZ = "Atlantic/Canary";
   const fecha = new Date(CONFIG.fecha);
 
   /* ---------- Textos ---------- */
@@ -780,7 +779,7 @@ body::before{
     const quien = nombre ? nombre.split(" ")[0] : "";
     if (si) {
       $("#doneTitle").textContent = quien ? "¡" + quien + ", estás en la lista!" : "¡Estás en la lista!";
-      $("#doneSub").textContent = "Te esperamos para celebrar sus sesenta. Guarda la fecha.";
+      $("#doneSub").textContent = "Te esperamos para celebrar los 60 de " + CONFIG.nombre + ". Guarda la fecha.";
       $(".stamp").textContent = "CONFIRMADO";
     } else {
       $("#doneTitle").textContent = "Gracias por avisar";
