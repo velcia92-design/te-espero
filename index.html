@@ -773,6 +773,15 @@ body::before{
 
   /* ---------- Confirmación ---------- */
   const KEY = "rsvp60";
+  function textoWA(si, nombre) {
+    const quien = nombre ? nombre.split(" ")[0] : "";
+    return si
+      ? (quien ? `¡Hola! Soy ${quien}. Confirmo mi asistencia a los 60 de ${CONFIG.nombre} 🎉`
+               : `¡Hola! Confirmo mi asistencia a los 60 de ${CONFIG.nombre} 🎉`)
+      : (quien ? `¡Hola! Soy ${quien}. No podré ir a los 60 de ${CONFIG.nombre}. Un abrazo.`
+               : `¡Hola! No podré ir a los 60 de ${CONFIG.nombre}. Un abrazo.`);
+  }
+
   function renderDone(si, nombre) {
     $("#rsvpAsk").hidden = true;
     $("#rsvpDone").hidden = false;
@@ -787,12 +796,7 @@ body::before{
       $(".stamp").textContent = "AVISADO";
     }
     const wa = $("#waBtn");
-    const texto = si
-      ? (quien ? `¡Hola! Soy ${quien}. Confirmo mi asistencia a los 60 de ${CONFIG.nombre} 🎉`
-               : `¡Hola! Confirmo mi asistencia a los 60 de ${CONFIG.nombre} 🎉`)
-      : (quien ? `¡Hola! Soy ${quien}. No podré ir a los 60 de ${CONFIG.nombre}. Un abrazo.`
-               : `¡Hola! No podré ir a los 60 de ${CONFIG.nombre}. Un abrazo.`);
-    wa.href = waLink(texto);
+    wa.href = waLink(textoWA(si, nombre));
     wa.hidden = !CONFIG.whatsapp;
   }
 
@@ -804,6 +808,9 @@ body::before{
     if (si) {
       burst(80, 0.45);
       chord([392, 523.25, 659.25, 783.99], 0.06, 0.9);
+      if (CONFIG.whatsapp) {
+        try { window.open(waLink(textoWA(true, nombre)), "_blank", "noopener"); } catch (e) {}
+      }
     }
   }
   $("#yesBtn").addEventListener("click", () => confirm(true));
