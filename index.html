@@ -450,7 +450,7 @@ body::before{
     lugar: "Sociedad del Estrella",
     direccion: "Calle Néstor de la Torre, 11, 35110 Sardina, Santa Lucía de Tirajana, Las Palmas, España",
     maps: "https://maps.google.com/?q=Sociedad%20del%20Estrella%2C%20Calle%20N%C3%A9stor%20de%20la%20Torre%2011%2C%2035110%20Sardina%2C%20Santa%20Luc%C3%ADa%20de%20Tirajana%2C%20Las%20Palmas%2C%20Espa%C3%B1a",
-    whatsapp: "",                          // ejemplo: "34XXXXXXXXX" (sin + ni 0)
+    whatsapp: "34617630265",               // +34 617 63 02 65 (sin + ni espacios)
     fotos: [
       { img: "foto-1", frase: "Con su corona, ya se sabía la reina.", pos: "50% 45%", filtro: "brightness(1.2) contrast(1.06) saturate(0.85)" },
       { img: "foto-2", frase: "La misma mirada de siempre.", pos: "50% 42%" },
@@ -788,8 +788,10 @@ body::before{
     }
     const wa = $("#waBtn");
     const texto = si
-      ? `¡Hola! ${quien ? quien + " confirma" : "Confirmo"} mi asistencia a los 60 de ${CONFIG.nombre} 🎉`
-      : `${quien ? quien + " avisa" : "Aviso"} que no podrá ir a los 60 de ${CONFIG.nombre}. Un abrazo.`;
+      ? (quien ? `¡Hola! Soy ${quien}. Confirmo mi asistencia a los 60 de ${CONFIG.nombre} 🎉`
+               : `¡Hola! Confirmo mi asistencia a los 60 de ${CONFIG.nombre} 🎉`)
+      : (quien ? `¡Hola! Soy ${quien}. No podré ir a los 60 de ${CONFIG.nombre}. Un abrazo.`
+               : `¡Hola! No podré ir a los 60 de ${CONFIG.nombre}. Un abrazo.`);
     wa.href = waLink(texto);
     wa.hidden = !CONFIG.whatsapp;
   }
