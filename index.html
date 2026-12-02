@@ -776,8 +776,8 @@ body::before{
   function textoWA(si, nombre) {
     const quien = nombre ? nombre.split(" ")[0] : "";
     return si
-      ? (quien ? `¡Hola! Soy ${quien}. Confirmo mi asistencia a los 60 de ${CONFIG.nombre} 🎉`
-               : `¡Hola! Confirmo mi asistencia a los 60 de ${CONFIG.nombre} 🎉`)
+      ? (quien ? `¡Hola! Soy ${quien}. Confirmo mi asistencia a los 60 de ${CONFIG.nombre}.`
+               : `¡Hola! Confirmo mi asistencia a los 60 de ${CONFIG.nombre}.`)
       : (quien ? `¡Hola! Soy ${quien}. No podré ir a los 60 de ${CONFIG.nombre}. Un abrazo.`
                : `¡Hola! No podré ir a los 60 de ${CONFIG.nombre}. Un abrazo.`);
   }
