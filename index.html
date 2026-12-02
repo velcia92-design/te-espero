@@ -809,7 +809,8 @@ body::before{
       burst(80, 0.45);
       chord([392, 523.25, 659.25, 783.99], 0.06, 0.9);
       if (CONFIG.whatsapp) {
-        try { window.open(waLink(textoWA(true, nombre)), "_blank", "noopener"); } catch (e) {}
+        const destino = waLink(textoWA(true, nombre));
+        setTimeout(() => { window.location.href = destino; }, 800);
       }
     }
   }
