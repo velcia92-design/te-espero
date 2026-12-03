@@ -526,7 +526,9 @@ body::before{
   const vozText = $("#vozText");
   let vozOk = false, bubbleTimer = null;
 
-  voz.addEventListener("canplaythrough", () => { vozOk = true; });
+  // En el móvil el audio no se precarga hasta que hay un toque; se intenta cargar ya.
+  try { voz.load(); } catch (e) {}
+
   voz.addEventListener("loadeddata", () => {
     vozOk = true;
     $("#vozPill").classList.add("show");
@@ -534,20 +536,25 @@ body::before{
   voz.addEventListener("error", () => { vozOk = false; });
 
   function playVoz() {
-    if (vozOk) {
-      try {
-        voz.currentTime = 0;
-        voz.volume = 1;
-        voz.play().then(() => {
+    // Se intenta SIEMPRE reproducir: el toque es el gesto que desbloquea el audio en el móvil.
+    try {
+      voz.currentTime = 0;
+      voz.volume = 1;
+      const p = voz.play();
+      if (p && p.then) {
+        p.then(() => {
           showBubble("🎙️ Su voz");
           voz.onended = () => hideBubble();
-        }).catch(() => { vozOk = false; demoVoz(); });
-        return;
-      } catch (e) { vozOk = false; }
+        }).catch(() => demoVoz());
+      } else {
+        showBubble("🎙️ Su voz");
+      }
+    } catch (e) {
+      demoVoz();
     }
-    demoVoz();
   }
   function demoVoz() {
+    chord([261.63, 329.63, 392.0, 523.25], 0.075, 1.1);
     showBubble("🎙️ Aquí se escuchará su voz");
     setTimeout(hideBubble, 3400);
   }
@@ -627,7 +634,6 @@ body::before{
     $("#env").classList.add("open");
     $("#hint").style.animation = "none";
     $("#hint").textContent = "Ábreme…";
-    if (!vozOk) chord([261.63, 329.63, 392.0, 523.25], 0.075, 1.1);
     playVoz();
     burst(90, 0.5);
     setTimeout(() => {
